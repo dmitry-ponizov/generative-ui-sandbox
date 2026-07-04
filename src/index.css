@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f4f0;
+  --color-ink: #21211d;
+  --color-line: #e0dfd8;
+  --color-blueprint: #2b45d4;
+  --color-blueprint-soft: #eef1fc;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* точечная сетка чертёжного канваса */
+.dot-grid {
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
