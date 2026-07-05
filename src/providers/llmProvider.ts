@@ -1,21 +1,8 @@
 import type { ChatCompletion, IntentProvider } from "./types";
-import type { UISpec } from "../schemas/uiSpec";
 import { uiSpecSchema } from "../schemas/uiSpec";
 import { API_URL, MODEL, SYSTEM_PROMPT } from "./config";
 
 const API_KEY = import.meta.env.VITE_OPENROUTER_KEY;
-
-function parseSpec(content: string): UISpec | null {
-  let parsed;
-  try {
-    parsed = JSON.parse(content);
-  } catch {
-    return null;
-  }
-
-  const result = uiSpecSchema.safeParse(parsed);
-  return result.success ? result.data : null;
-}
 
 export const llmProvider: IntentProvider = {
   async generate(prompt) {
@@ -39,8 +26,8 @@ export const llmProvider: IntentProvider = {
 
     const data = (await res.json()) as ChatCompletion;
     const content = data.choices?.[0]?.message?.content;
-    if (!content) return null;
+    if (!content) throw new Error("Model returned an empty response");
 
-    return parseSpec(content);
+    return uiSpecSchema.parse(JSON.parse(content));
   },
 };

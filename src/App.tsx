@@ -4,7 +4,6 @@ import { Header } from "./components/Header";
 import { EmptyState } from "./components/EmptyState";
 import { MessageList } from "./components/MessageList";
 import { PromptInput } from "./components/PromptInput";
-import { isLive } from "./providers";
 
 export default function App() {
   const [input, setInput] = useState("");
@@ -18,7 +17,7 @@ export default function App() {
 
   return (
     <div className="flex h-screen flex-col bg-paper text-ink">
-      <Header isLive={isLive} />
+      <Header />
 
       <main className="dot-grid flex-1 overflow-y-auto px-6 py-8">
         <div className="mx-auto flex max-w-3xl flex-col gap-6">
